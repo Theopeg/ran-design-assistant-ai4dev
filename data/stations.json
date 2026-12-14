@@ -1,0 +1,11 @@
+[
+  {
+    "station": "ST-01",
+    "name": "Athens 01",
+    "cells": [
+      {"cell": 1, "band": "L700",  "azimuth": 0,   "tilt": 4, "height": 25, "antenna": "ANT-ASI"},
+      {"cell": 2, "band": "L2100", "azimuth": 120, "tilt": 6, "height": 25, "antenna": "ANT-ASI"},
+      {"cell": 3, "band": "N3500", "azimuth": 240, "tilt": 3, "height": 27, "antenna": "ANT-AAU"}
+    ]
+  }
+]
