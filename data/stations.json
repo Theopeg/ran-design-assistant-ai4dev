@@ -169,7 +169,7 @@
       },
       {
         "cell": 3,
-        "band": "L2100",
+        "band": "L1800",
         "azimuth": 180,
         "tilt": 12,
         "height": 10,
@@ -273,7 +273,7 @@
         "cell": 2,
         "band": "L2100",
         "azimuth": 120,
-        "tilt": 2,
+        "tilt": 15,
         "height": 20,
         "antenna": "ANT-ASI"
       },
@@ -354,7 +354,7 @@
       {
         "cell": 2,
         "band": "L700",
-        "azimuth": 180,
+        "azimuth": 400,
         "tilt": 3,
         "height": 28,
         "antenna": "ANT-ASI"
@@ -422,7 +422,7 @@
         "band": "L2100",
         "azimuth": 0,
         "tilt": 2,
-        "height": 22,
+        "height": 45,
         "antenna": "ANT-ASI"
       },
       {
@@ -431,7 +431,7 @@
         "azimuth": 180,
         "tilt": 11,
         "height": 22,
-        "antenna": "ANT-ASI"
+        "antenna": "ANT-AAU"
       }
     ]
   },
@@ -481,7 +481,7 @@
         "cell": 2,
         "band": "L700",
         "azimuth": 180,
-        "tilt": 12,
+        "tilt": null,
         "height": 15,
         "antenna": "ANT-ASI"
       }
@@ -527,7 +527,7 @@
         "azimuth": 180,
         "tilt": 7,
         "height": 13,
-        "antenna": "ANT-AAU"
+        "antenna": "ANT-ASI"
       },
       {
         "cell": 4,
