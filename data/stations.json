@@ -1,11 +1,600 @@
 [
   {
     "station": "ST-01",
-    "name": "Athens 01",
+    "name": "Radio Site 1",
     "cells": [
-      {"cell": 1, "band": "L700",  "azimuth": 0,   "tilt": 4, "height": 25, "antenna": "ANT-ASI"},
-      {"cell": 2, "band": "L2100", "azimuth": 120, "tilt": 6, "height": 25, "antenna": "ANT-ASI"},
-      {"cell": 3, "band": "N3500", "azimuth": 240, "tilt": 3, "height": 27, "antenna": "ANT-AAU"}
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 11,
+        "height": 28,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-02",
+    "name": "Radio Site 2",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 2,
+        "height": 16,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "N3500",
+        "azimuth": 180,
+        "tilt": 1,
+        "height": 16,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-03",
+    "name": "Radio Site 3",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 6,
+        "height": 29,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 120,
+        "tilt": 0,
+        "height": 29,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L700",
+        "azimuth": 240,
+        "tilt": 3,
+        "height": 29,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-04",
+    "name": "Radio Site 4",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 3,
+        "height": 15,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-05",
+    "name": "Radio Site 5",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 7,
+        "height": 30,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "N3500",
+        "azimuth": 90,
+        "tilt": 4,
+        "height": 30,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 3,
+        "band": "L700",
+        "azimuth": 180,
+        "tilt": 12,
+        "height": 30,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 4,
+        "band": "L700",
+        "azimuth": 270,
+        "tilt": 11,
+        "height": 30,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-06",
+    "name": "Radio Site 6",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L2100",
+        "azimuth": 0,
+        "tilt": 2,
+        "height": 21,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 120,
+        "tilt": 12,
+        "height": 21,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L2100",
+        "azimuth": 240,
+        "tilt": 1,
+        "height": 21,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-07",
+    "name": "Radio Site 7",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 5,
+        "height": 10,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 90,
+        "tilt": 9,
+        "height": 10,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L2100",
+        "azimuth": 180,
+        "tilt": 12,
+        "height": 10,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 4,
+        "band": "L700",
+        "azimuth": 270,
+        "tilt": 11,
+        "height": 10,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-08",
+    "name": "Radio Site 8",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L2100",
+        "azimuth": 0,
+        "tilt": 1,
+        "height": 22,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-09",
+    "name": "Radio Site 9",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 9,
+        "height": 25,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 120,
+        "tilt": 9,
+        "height": 25,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L700",
+        "azimuth": 240,
+        "tilt": 11,
+        "height": 25,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-10",
+    "name": "Radio Site 10",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 3,
+        "height": 10,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-11",
+    "name": "Radio Site 11",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 1,
+        "height": 17,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-12",
+    "name": "Radio Site 12",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L2100",
+        "azimuth": 0,
+        "tilt": 10,
+        "height": 20,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 120,
+        "tilt": 2,
+        "height": 20,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L2100",
+        "azimuth": 240,
+        "tilt": 5,
+        "height": 20,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-13",
+    "name": "Radio Site 13",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 10,
+        "height": 14,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "N3500",
+        "azimuth": 120,
+        "tilt": 1,
+        "height": 14,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 3,
+        "band": "N3500",
+        "azimuth": 240,
+        "tilt": 10,
+        "height": 14,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-14",
+    "name": "Radio Site 14",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 7,
+        "height": 13,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 180,
+        "tilt": 4,
+        "height": 13,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-15",
+    "name": "Radio Site 15",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 5,
+        "height": 28,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 180,
+        "tilt": 3,
+        "height": 28,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-16",
+    "name": "Radio Site 16",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L2100",
+        "azimuth": 0,
+        "tilt": 4,
+        "height": 9,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 120,
+        "tilt": 3,
+        "height": 9,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "N3500",
+        "azimuth": 240,
+        "tilt": 11,
+        "height": 9,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-17",
+    "name": "Radio Site 17",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 7,
+        "height": 18,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 180,
+        "tilt": 10,
+        "height": 18,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-18",
+    "name": "Radio Site 18",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L2100",
+        "azimuth": 0,
+        "tilt": 2,
+        "height": 22,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 180,
+        "tilt": 11,
+        "height": 22,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-19",
+    "name": "Radio Site 19",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 9,
+        "height": 25,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 120,
+        "tilt": 9,
+        "height": 25,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L2100",
+        "azimuth": 240,
+        "tilt": 5,
+        "height": 25,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-20",
+    "name": "Radio Site 20",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 7,
+        "height": 15,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 180,
+        "tilt": 12,
+        "height": 15,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-21",
+    "name": "Radio Site 21",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "L700",
+        "azimuth": 0,
+        "tilt": 10,
+        "height": 9,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-22",
+    "name": "Radio Site 22",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 1,
+        "height": 13,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L2100",
+        "azimuth": 90,
+        "tilt": 6,
+        "height": 13,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "N3500",
+        "azimuth": 180,
+        "tilt": 7,
+        "height": 13,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 4,
+        "band": "N3500",
+        "azimuth": 270,
+        "tilt": 4,
+        "height": 13,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-23",
+    "name": "Radio Site 23",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 11,
+        "height": 25,
+        "antenna": "ANT-AAU"
+      }
+    ]
+  },
+  {
+    "station": "ST-24",
+    "name": "Radio Site 24",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 5,
+        "height": 11,
+        "antenna": "ANT-AAU"
+      },
+      {
+        "cell": 2,
+        "band": "L700",
+        "azimuth": 120,
+        "tilt": 4,
+        "height": 11,
+        "antenna": "ANT-ASI"
+      },
+      {
+        "cell": 3,
+        "band": "L2100",
+        "azimuth": 240,
+        "tilt": 2,
+        "height": 11,
+        "antenna": "ANT-ASI"
+      }
+    ]
+  },
+  {
+    "station": "ST-25",
+    "name": "Radio Site 25",
+    "cells": [
+      {
+        "cell": 1,
+        "band": "N3500",
+        "azimuth": 0,
+        "tilt": 11,
+        "height": 22,
+        "antenna": "ANT-AAU"
+      }
     ]
   }
 ]
