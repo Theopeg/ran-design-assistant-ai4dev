@@ -4,7 +4,7 @@
 Do not run scripts/make_stations.py again: it overwrites them.
 
 | Station | Cell | Field | Correct value | Planted value | Rule |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | ST-07 | 3 | band | L2100 | L1800 | allowed_band |
 | ST-12 | 2 | tilt | 2 | 15 | tilt_range |
 | ST-15 | 2 | azimuth | 180 | 400 | azimuth_range |
