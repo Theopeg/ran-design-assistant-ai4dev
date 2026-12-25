@@ -1,6 +1,5 @@
-from app.rules import check_tilt
-from app.stations import find_station
-from app.rules import check_azimuth, check_height, check_tilt
+from app.rules import check_azimuth, check_height, check_station, check_tilt
+from app.stations import find_station, load_stations
 
 def test_tilt_error_is_found():
     violations = check_tilt(find_station("ST-12"))
@@ -32,3 +31,23 @@ def test_clean_station_has_no_range_errors():
     station = find_station("ST-05")
     assert check_height(station) == []
     assert check_azimuth(station) == []
+
+
+
+PLANTED_ERRORS = {
+    ("ST-07", 3, "allowed_band"),
+    ("ST-12", 2, "tilt_range"),
+    ("ST-15", 2, "azimuth_range"),
+    ("ST-18", 1, "height_range"),
+    ("ST-18", 2, "antenna_band_match"),
+    ("ST-20", 2, "no_empty_fields"),
+    ("ST-22", 3, "antenna_band_match"),
+}
+
+
+def test_all_planted_errors_are_found_and_nothing_else():
+    found = set()
+    for station in load_stations():
+        for violation in check_station(station):
+            found.add((violation.station, violation.cell, violation.rule))
+    assert found == PLANTED_ERRORS
