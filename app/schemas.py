@@ -11,3 +11,12 @@ class Violation(BaseModel):
     value: float | str | None = None 
     limit: str
     severity: Literal["high", "medium", "low"]
+
+
+
+class CheckResponse(BaseModel):
+    """The answer of /check for one station."""
+    station: str
+    found: bool
+    violations: list[Violation]
+    summary: str
