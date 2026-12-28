@@ -1,9 +1,10 @@
-"""Asks the LLM every question in eval_cases.json and prints the answers.
+"""Asks the LLM every question in eval_cases.json and prints the score.
 
 Run it with: python -m tests.run_eval
 It calls the real LLM, so it costs a little. Pytest does not run it.
 
-- main(): asks each question, prints the answer and the seconds it took.
+- is_correct(): compares what the tools found with the expected values.
+- main(): asks each question, prints the answer and the final score.
 """
 
 import json
@@ -14,20 +15,62 @@ from app.llm import ask
 
 CASES_FILE = Path(__file__).parent / "eval_cases.json"
 
+# Left: the name in eval_cases.json. Right: the name in the tool results.
+FIELDS = {
+    "expected_station_count": "station_count",
+    "expected_cell_count": "cell_count",
+    "expected_stations": "stations_with_violations",
+    "expected_found": "found",
+}
+
+
+def is_correct(case: dict, results: list[dict]) -> bool:
+    """Return True if the tools found what the case expects."""
+    found = {}
+    for result in results:
+        found.update(result)  # put the results of all tools together
+
+    for expected_name, result_name in FIELDS.items():
+        if expected_name in case:
+            if found.get(result_name) != case[expected_name]:
+                return False
+
+    if "expected_violations" in case:
+        violations = []
+        for violation in found.get("violations", []):
+            violations.append({
+                "cell": violation["cell"],
+                "rule": violation["rule"],
+                "value": violation["value"],
+            })
+        if violations != case["expected_violations"]:
+            return False
+
+    return True
+
 
 def main() -> None:
-    """Ask every question and print what came back."""
+    """Ask every question, print the answers and the score."""
     with open(CASES_FILE, encoding="utf-8") as file:
         cases = json.load(file)
 
+    correct = 0
     for case in cases:
         start = time.perf_counter()
-        answer = ask(case["question"])
+        result = ask(case["question"])
         seconds = time.perf_counter() - start
 
-        print(f"--- {case['id']}: {case['question']} ({seconds:.1f} s)")
-        print(answer)
+        if is_correct(case, result.results):
+            correct += 1
+            mark = "OK"
+        else:
+            mark = "WRONG"
+
+        print(f"--- {case['id']} {mark}: {case['question']} ({seconds:.1f} s)")
+        print(result.answer)
         print()
+
+    print(f"Score: {correct}/{len(cases)}")
 
 
 if __name__ == "__main__":
