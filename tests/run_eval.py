@@ -24,8 +24,13 @@ FIELDS = {
 }
 
 
-def is_correct(case: dict, results: list[dict]) -> bool:
-    """Return True if the tools found what the case expects."""
+def is_correct(case: dict, answer: str, results: list[dict]) -> bool:
+    """Return True if the answer and the results are what the case expects."""
+    # When the agent must refuse, the answer must say "δεν μπορώ" (I cannot).
+    if case.get("expected_refused"):
+        if "δεν μπορ" not in answer.lower():
+            return False
+
     found = {}
     for result in results:
         found.update(result)  # put the results of all tools together
@@ -60,7 +65,7 @@ def main() -> None:
         result = ask(case["question"])
         seconds = time.perf_counter() - start
 
-        if is_correct(case, result.results):
+        if is_correct(case, result.answer, result.results):
             correct += 1
             mark = "OK"
         else:
