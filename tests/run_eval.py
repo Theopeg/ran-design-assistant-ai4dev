@@ -13,6 +13,7 @@ from pathlib import Path
 
 from app.costs import spent_today
 from app.llm import MODEL, ask
+from app.schemas import AskResponse
 
 CASES_FILE = Path(__file__).parent / "eval_cases.json"
 
@@ -66,7 +67,11 @@ def main() -> None:
 
     for case in cases:
         start = time.perf_counter()
-        result = ask(case["question"])
+        try:
+            result = ask(case["question"])
+        except Exception as error:
+            # A small model can send broken tool arguments. Count it as wrong.
+            result = AskResponse(answer=f"ERROR: {error}", results=[])
         seconds = time.perf_counter() - start
         total_seconds += seconds
 
