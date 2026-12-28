@@ -2,6 +2,8 @@
 
 - Violation: one broken rule on one station.
 - CheckResponse: the full answer of the /check endpoint.
+- Condition: one filter of the search.
+- CellSearch: the filters that the LLM picks for find_cells.
 
 Pydantic checks the types and raises an error if a field is wrong.
 """
@@ -27,3 +29,14 @@ class CheckResponse(BaseModel):
     found: bool
     violations: list[Violation]
     summary: str
+
+class Condition(BaseModel):
+    """One filter of the search, e.g. height > 25."""
+    field: Literal["station", "cell", "band", "azimuth", "tilt", "height", "antenna"]
+    op: Literal["=", ">", "<"]
+    value: float | str | None
+
+
+class CellSearch(BaseModel):
+    """The filters that the LLM picks for find_cells."""
+    conditions: list[Condition]
