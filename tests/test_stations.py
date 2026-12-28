@@ -50,3 +50,8 @@ def test_at_least_includes_the_limit():
 def test_at_most_includes_the_limit():
     cells = find_cells([{"field": "tilt", "op": "<=", "value": 0}])
     assert [cell["station"] for cell in cells] == ["ST-03"]
+
+def test_count_stations_with_three_cells():
+    cells = find_cells([{"field": "cells_in_station", "op": "=", "value": 3}])
+    stations = {cell["station"] for cell in cells}
+    assert len(stations) == 8

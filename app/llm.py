@@ -20,6 +20,8 @@ MODEL = "anthropic/claude-haiku-5-5"
 FIND_CELLS_DESCRIPTION = """
 Search the cells of all stations. A cell must meet ALL the conditions.
 Station ids look like ST-03. Each cell has one antenna.
+cell is the number of a cell (1, 2, 3...), not how many there are.
+cells_in_station is how many cells (antennas) the station has.
 Bands: L700, L2100, N3500 (C-band). Antennas: ANT-ASI, ANT-AAU.
 Height is in meters, tilt and azimuth in degrees.
 """
