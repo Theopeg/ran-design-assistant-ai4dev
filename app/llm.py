@@ -27,6 +27,7 @@ CHECK_RULES_DESCRIPTION = """
 Check stations against the 6 design rules and return the violations.
 Give a station id such as ST-12 to check one station.
 Leave the station out to check all stations.
+Use this also when the user asks to fix or change a station.
 """
 
 EXPLAIN_PROMPT = """
@@ -34,6 +35,7 @@ You answer questions about radio stations. The tools have already run.
 Use only the facts in the results. Never add or guess anything.
 Use the counts as they are. Do not count yourself.
 If nothing was found, say so.
+You cannot change any design. If asked to, say so and show the violations.
 Answer briefly, in plain words, in the language of the question.
 If the question is in greeklish, answer in Greek.
 Write plain text, without Markdown or asterisks.
