@@ -33,3 +33,7 @@ def test_check(case):
     ]
     assert answer["found"] == case["expected_found"]
     assert found == case["expected_violations"]
+
+def test_ask_needs_a_question():
+    response = client.post("/ask", json={})
+    assert response.status_code == 422

@@ -51,11 +51,9 @@ def check(station_id: str) -> CheckResponse:
         summary=summary,
     )
 
-def ask(question: str) -> AskResponse:
-    """Answer a question: choose the tools, run them, explain the results."""
-    results = []
-    for call in choose_tools(question):
-        result = run_tool(call.function.name, call.function.arguments)
-        results.append(result)
-    answer = explain(question, results)
-    return AskResponse(answer=answer, results=results)
+@app.post("/ask")
+def ask_question(request: AskRequest) -> AskResponse:
+    """Answer a question about the stations, in plain words."""
+    if spent_today() >= DAILY_LIMIT_USD:
+        raise HTTPException(status_code=429, detail="Daily cost limit reached.")
+    return ask(request.question)
