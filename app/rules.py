@@ -7,10 +7,12 @@ Rules: tilt_range, height_range, azimuth_range, allowed_band,
 antenna_band_match, no_empty_fields.
 
 check_station() runs all 6 rules together. The API uses this one.
+check_all_stations() does the same for every station.
 """
 
 
 from app.schemas import Violation
+from app.stations import load_stations
 
 ANTENNA_FOR_BAND = {"L700": "ANT-ASI", "L2100": "ANT-ASI", "N3500": "ANT-AAU"}
 FIELDS = ["cell", "band", "azimuth", "tilt", "height", "antenna"]
@@ -112,3 +114,10 @@ def check_station(station: dict) -> list[Violation]:
         + check_antenna(station)
         + check_empty_fields(station)
     )
+
+def check_all_stations() -> list[Violation]:
+    """Run all 6 rules on every station."""
+    violations = []
+    for station in load_stations():
+        violations.extend(check_station(station))
+    return violations

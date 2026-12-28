@@ -1,4 +1,6 @@
-from app.rules import check_azimuth, check_height, check_station, check_tilt
+from app.rules import (
+    check_all_stations, check_azimuth, check_height, check_station, check_tilt,
+)
 from app.stations import find_station, load_stations
 
 def test_tilt_error_is_found():
@@ -51,3 +53,7 @@ def test_all_planted_errors_are_found_and_nothing_else():
         for violation in check_station(station):
             found.add((violation.station, violation.cell, violation.rule))
     assert found == PLANTED_ERRORS
+
+def test_stations_with_violations():
+    stations = {violation.station for violation in check_all_stations()}
+    assert stations == {"ST-07", "ST-12", "ST-15", "ST-18", "ST-20", "ST-22"}
