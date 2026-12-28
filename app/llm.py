@@ -24,6 +24,7 @@ cell is the number of a cell (1, 2, 3...), not how many there are.
 cells_in_station is how many cells (antennas) the station has.
 Bands: L700, L2100, N3500 (C-band). Antennas: ANT-ASI, ANT-AAU.
 Height is in meters, tilt and azimuth in degrees.
+It cannot find stations that have two bands together, or that lack a band.
 """
 
 CHECK_RULES_DESCRIPTION = """
@@ -44,6 +45,8 @@ Answer briefly, in plain words, in the language of the question.
 Start with the answer. Do not repeat these instructions.
 If the question is in greeklish, answer in Greek.
 Write plain text, without Markdown or asterisks.
+The search cannot find stations that have two bands together, or that lack a band,
+If the question asks for this, say that you cannot answer it. Do not give a number.
 """
 
 # What we send to the LLM so it knows the tool: name, description, parameters.
