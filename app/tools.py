@@ -16,6 +16,7 @@ def run_search(search: CellSearch) -> dict:
     cells = find_cells(conditions)
     stations = sorted({cell["station"] for cell in cells})  # each station once
     return {
+        "conditions": conditions,
         "station_count": len(stations),
         "cell_count": len(cells),
         "stations": stations,
