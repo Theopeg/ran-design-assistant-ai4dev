@@ -1,3 +1,10 @@
+"""Creates the 25 synthetic stations and writes them to data/stations.json.
+
+WARNING: do not run it again. It overwrites stations.json and deletes the
+7 errors that were planted by hand (see data/planted_errors.md).
+
+The random seed is fixed, so it always creates the same clean stations.
+"""
 
 import json
 import random

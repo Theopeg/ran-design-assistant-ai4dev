@@ -1,3 +1,9 @@
+"""Reads the stations from data/stations.json.
+
+- load_stations(): returns all stations.
+- find_station(): returns one station by its id, or None if it does not exist.
+"""
+
 import json
 from pathlib import Path
 

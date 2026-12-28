@@ -1,3 +1,15 @@
+"""The 6 design rules, in plain Python (no LLM, no API).
+
+Each check_... function takes one station and returns a list of Violation.
+An empty list means that no error was found.
+
+Rules: tilt_range, height_range, azimuth_range, allowed_band,
+antenna_band_match, no_empty_fields.
+
+check_station() runs all 6 rules together. The API uses this one.
+"""
+
+
 from app.schemas import Violation
 
 ANTENNA_FOR_BAND = {"L700": "ANT-ASI", "L2100": "ANT-ASI", "N3500": "ANT-AAU"}

@@ -1,5 +1,16 @@
-from fastapi import FastAPI
+"""The API of the RAN Design Assistant (FastAPI).
 
+Endpoints:
+- GET /health: tells you that the API is running.
+- GET /check/{station_id}: runs the 6 design rules on one station.
+
+This file only receives requests and builds answers. The rules are in
+rules.py and the station data is read in stations.py.
+
+Run: python -m uvicorn app.main:app --reload
+"""
+
+from fastapi import FastAPI
 from app.rules import check_station
 from app.schemas import CheckResponse
 from app.stations import find_station

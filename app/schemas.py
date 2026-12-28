@@ -1,3 +1,10 @@
+"""The shape of the data that the project returns (Pydantic models).
+
+- Violation: one broken rule on one station.
+- CheckResponse: the full answer of the /check endpoint.
+
+Pydantic checks the types and raises an error if a field is wrong.
+"""
 
 from typing import Literal
 
