@@ -11,7 +11,8 @@ rules.py and the station data is read in stations.py.
 Run: python -m uvicorn app.main:app --reload
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from app.costs import DAILY_LIMIT_USD, spent_today
 from app.llm import ask
 from app.rules import check_station
 from app.schemas import AskRequest, AskResponse, CheckResponse
@@ -53,5 +54,7 @@ def check(station_id: str) -> CheckResponse:
 @app.post("/ask")
 def ask_question(request: AskRequest) -> AskResponse:
     """Answer a question about the stations, in plain words."""
+    if spent_today() >= DAILY_LIMIT_USD:
+        raise HTTPException(status_code=429, detail="Daily cost limit reached.")
     answer = ask(request.question)
     return AskResponse(answer=answer)
