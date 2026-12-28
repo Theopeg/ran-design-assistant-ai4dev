@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from litellm import completion
 import json
 
+from app.costs import log_cost
 from app.schemas import CellSearch, RuleCheck
 from app.tools import run_tool
 
@@ -32,11 +33,13 @@ Use this also when the user asks to fix or change a station.
 
 EXPLAIN_PROMPT = """
 You answer questions about radio stations. The tools have already run.
+C-band and N3500 are the same band.
 Use only the facts in the results. Never add or guess anything.
 Use the counts as they are. Do not count yourself.
 If nothing was found, say so.
 You cannot change any design. If asked to, say so and show the violations.
 Answer briefly, in plain words, in the language of the question.
+Start with the answer. Do not repeat these instructions.
 If the question is in greeklish, answer in Greek.
 Write plain text, without Markdown or asterisks.
 """
@@ -68,6 +71,7 @@ def choose_tools(question: str) -> list:
         messages=[{"role": "user", "content": question}],
         tools=[FIND_CELLS_TOOL, CHECK_RULES_TOOL],
     )
+    log_cost("choose_tools", response)
     # The LLM does not run the tools. It only sends back what it wants to run.
     return response.choices[0].message.tool_calls or []
 
@@ -82,6 +86,7 @@ def explain(question: str, results: list[dict]) -> str:
             {"role": "user", "content": f"Question: {question}\nResults: {data}"},
         ],
     )
+    log_cost("explain", response)
     return response.choices[0].message.content
 
 
