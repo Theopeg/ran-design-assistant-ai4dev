@@ -2,6 +2,7 @@
 
 - run_search(): finds the cells that match the filters, and counts them.
 - run_check(): runs the 6 design rules on one station or on all of them.
+- run_tool(): runs the tool that the LLM asked for, by its name.
 """
 
 from app.rules import check_all_stations, check_station
@@ -42,3 +43,11 @@ def run_check(check: RuleCheck) -> dict:
         "stations_with_violations": stations,
         "violations": [violation.model_dump() for violation in violations],
     }
+
+def run_tool(name: str, arguments: str) -> dict:
+    """Run the tool that the LLM asked for."""
+    if name == "find_cells":
+        return run_search(CellSearch.model_validate_json(arguments))
+    if name == "check_rules":
+        return run_check(RuleCheck.model_validate_json(arguments))
+    raise ValueError(f"Unknown tool: {name}")

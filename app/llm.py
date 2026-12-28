@@ -1,14 +1,16 @@
 """Talks to the LLM through LiteLLM.
 
-- choose_filters(): sends a question, returns the filters the LLM picked.
+- choose_tools(): sends a question, returns the tools the LLM wants to run.
 - explain(): asks the LLM to put the result into words.
+- ask(): the whole route, from the question to the answer.
 """
 
 from dotenv import load_dotenv
 from litellm import completion
 import json
 
-from app.schemas import CellSearch
+from app.schemas import CellSearch, RuleCheck
+from app.tools import run_tool
 
 load_dotenv()
 
@@ -21,11 +23,17 @@ Bands: L700, L2100, N3500 (C-band). Antennas: ANT-ASI, ANT-AAU.
 Height is in meters, tilt and azimuth in degrees.
 """
 
+CHECK_RULES_DESCRIPTION = """
+Check stations against the 6 design rules and return the violations.
+Give a station id such as ST-12 to check one station.
+Leave the station out to check all stations.
+"""
+
 EXPLAIN_PROMPT = """
-You answer questions about radio stations. The search has already been done.
-Use only the facts in the result. Never add or guess anything.
-Use station_count and cell_count as they are. Do not count yourself.
-If the result is empty, say that nothing was found.
+You answer questions about radio stations. The tools have already run.
+Use only the facts in the results. Never add or guess anything.
+Use the counts as they are. Do not count yourself.
+If nothing was found, say so.
 Answer briefly, in plain words, in the language of the question.
 If the question is in greeklish, answer in Greek.
 Write plain text, without Markdown or asterisks.
@@ -41,27 +49,44 @@ FIND_CELLS_TOOL = {
     },
 }
 
+CHECK_RULES_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "check_rules",
+        "description": CHECK_RULES_DESCRIPTION,
+        "parameters": RuleCheck.model_json_schema(),
+    },
+}
 
-def choose_filters(question: str) -> CellSearch:
-    """Ask the LLM which filters answer the question."""
+
+def choose_tools(question: str) -> list:
+    """Ask the LLM which tools it needs to answer the question."""
     response = completion(
         model=MODEL,
         messages=[{"role": "user", "content": question}],
-        tools=[FIND_CELLS_TOOL],
+        tools=[FIND_CELLS_TOOL, CHECK_RULES_TOOL],
     )
-    # The LLM does not run the tool. It only sends back the filters it wants.
-    tool_call = response.choices[0].message.tool_calls[0]
-    return CellSearch.model_validate_json(tool_call.function.arguments)
+    # The LLM does not run the tools. It only sends back what it wants to run.
+    return response.choices[0].message.tool_calls or []
 
 
-def explain(question: str, result: dict) -> str:
-    """Ask the LLM to answer the question, using only the result."""
-    data = json.dumps(result, ensure_ascii=False)
+def explain(question: str, results: list[dict]) -> str:
+    """Ask the LLM to answer the question, using only the results."""
+    data = json.dumps(results, ensure_ascii=False)
     response = completion(
         model=MODEL,
         messages=[
             {"role": "system", "content": EXPLAIN_PROMPT},
-            {"role": "user", "content": f"Question: {question}\nResult: {data}"},
+            {"role": "user", "content": f"Question: {question}\nResults: {data}"},
         ],
     )
     return response.choices[0].message.content
+
+
+def ask(question: str) -> str:
+    """Answer a question: choose the tools, run them, explain the results."""
+    results = []
+    for call in choose_tools(question):
+        result = run_tool(call.function.name, call.function.arguments)
+        results.append(result)
+    return explain(question, results)
