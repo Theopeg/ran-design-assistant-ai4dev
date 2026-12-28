@@ -10,7 +10,7 @@ from litellm import completion
 import json
 
 from app.costs import log_cost
-from app.schemas import CellSearch, RuleCheck
+from app.schemas import AskResponse, CellSearch, RuleCheck
 from app.tools import run_tool
 
 load_dotenv()
@@ -95,10 +95,11 @@ def explain(question: str, results: list[dict]) -> str:
     return response.choices[0].message.content
 
 
-def ask(question: str) -> str:
+def ask(question: str) -> AskResponse:
     """Answer a question: choose the tools, run them, explain the results."""
     results = []
     for call in choose_tools(question):
         result = run_tool(call.function.name, call.function.arguments)
         results.append(result)
-    return explain(question, results)
+    answer = explain(question, results)
+    return AskResponse(answer=answer, results=results)

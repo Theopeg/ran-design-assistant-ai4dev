@@ -52,7 +52,7 @@ class AskRequest(BaseModel):
     """What the user sends to /ask."""
     question: str
 
-
 class AskResponse(BaseModel):
     """What /ask sends back."""
     answer: str
+    results: list[dict]
