@@ -3,6 +3,7 @@
 Endpoints:
 - GET /health: tells you that the API is running.
 - GET /check/{station_id}: runs the 6 design rules on one station.
+- POST /ask: answers a question in plain words, with the help of the LLM.
 
 This file only receives requests and builds answers. The rules are in
 rules.py and the station data is read in stations.py.
@@ -11,8 +12,9 @@ Run: python -m uvicorn app.main:app --reload
 """
 
 from fastapi import FastAPI
+from app.llm import ask
 from app.rules import check_station
-from app.schemas import CheckResponse
+from app.schemas import AskRequest, AskResponse, CheckResponse
 from app.stations import find_station
 
 app = FastAPI(title="RAN Design Assistant")
@@ -47,3 +49,9 @@ def check(station_id: str) -> CheckResponse:
         violations=violations,
         summary=summary,
     )
+
+@app.post("/ask")
+def ask_question(request: AskRequest) -> AskResponse:
+    """Answer a question about the stations, in plain words."""
+    answer = ask(request.question)
+    return AskResponse(answer=answer)

@@ -5,6 +5,7 @@
 - Condition: one filter of the search.
 - CellSearch: the filters that the LLM picks for find_cells.
 - RuleCheck: which station the LLM wants to check.
+- AskRequest, AskResponse: the question and the answer of the /ask endpoint.
 
 Pydantic checks the types and raises an error if a field is wrong.
 """
@@ -45,3 +46,12 @@ class CellSearch(BaseModel):
 class RuleCheck(BaseModel):
     """What the LLM asks to check. No station means all stations."""
     station: str | None = None
+
+class AskRequest(BaseModel):
+    """What the user sends to /ask."""
+    question: str
+
+
+class AskResponse(BaseModel):
+    """What /ask sends back."""
+    answer: str
