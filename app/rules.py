@@ -14,6 +14,7 @@ check_all_stations() does the same for every station.
 from app.schemas import Violation
 from app.stations import load_stations
 
+ALLOWED_BANDS = ["L700", "L2100", "N3500"]
 ANTENNA_FOR_BAND = {"L700": "ANT-ASI", "L2100": "ANT-ASI", "N3500": "ANT-AAU"}
 FIELDS = ["cell", "band", "azimuth", "tilt", "height", "antenna"]
 
@@ -38,15 +39,24 @@ def check_range(station: dict, field: str, low: int, high: int,
 
 
 def check_tilt(station: dict) -> list[Violation]:
-    return check_range(station, "tilt", 0, 12, "tilt_range", "°", "high")
+    return check_range(
+        station, field="tilt", low=0, high=12,
+        rule="tilt_range", unit="°", severity="high",
+    )
 
 
 def check_height(station: dict) -> list[Violation]:
-    return check_range(station, "height", 8, 30, "height_range", " m", "medium")
+    return check_range(
+        station, field="height", low=8, high=30,
+        rule="height_range", unit=" m", severity="medium",
+    )
 
 
 def check_azimuth(station: dict) -> list[Violation]:
-    return check_range(station, "azimuth", 0, 359, "azimuth_range", "°", "low")
+    return check_range(
+        station, field="azimuth", low=0, high=359,
+        rule="azimuth_range", unit="°", severity="low",
+    )
 
 
 
@@ -55,13 +65,13 @@ def check_band(station: dict) -> list[Violation]:
     violations = []
     for cell in station["cells"]:
         band = cell["band"]
-        if band is not None and band not in ANTENNA_FOR_BAND:
+        if band is not None and band not in ALLOWED_BANDS:
             violations.append(Violation(
                 station=station["station"],
                 cell=cell["cell"],
                 rule="allowed_band",
                 value=band,
-                limit=", ".join(ANTENNA_FOR_BAND),
+                limit=", ".join(ALLOWED_BANDS),
                 severity="high",
             ))
     return violations

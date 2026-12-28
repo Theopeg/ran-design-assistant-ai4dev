@@ -39,12 +39,14 @@ def load_cells() -> list[dict]:
 
 def cell_matches(cell: dict, condition: dict) -> bool:
     """Return True if the cell meets one condition (field, op, value)."""
-    actual = cell[condition["field"]]
-    wanted = condition["value"]
+    field = condition["field"]
     op = condition["op"]
+    wanted = condition["value"]
+    actual = cell[field]
+
     if op == "=":
         return actual == wanted
-    if actual is None:
+    if actual is None:  # an empty field is never above or below a value
         return False
     if op == ">":
         return actual > wanted
@@ -55,7 +57,12 @@ def cell_matches(cell: dict, condition: dict) -> bool:
 
 def find_cells(conditions: list[dict]) -> list[dict]:
     """Return the cells that meet all the conditions."""
-    return [
-        cell for cell in load_cells()
-        if all(cell_matches(cell, condition) for condition in conditions)
-    ]
+    results = []
+    for cell in load_cells():
+        meets_all = True
+        for condition in conditions:
+            if not cell_matches(cell, condition):
+                meets_all = False
+        if meets_all:
+            results.append(cell)
+    return results
