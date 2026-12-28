@@ -8,6 +8,7 @@
 from dotenv import load_dotenv
 from litellm import completion
 import json
+import os
 
 from app.costs import log_cost
 from app.schemas import AskResponse, CellSearch, RuleCheck
@@ -15,7 +16,7 @@ from app.tools import run_tool
 
 load_dotenv()
 
-MODEL = "anthropic/claude-haiku-5-5"
+MODEL = os.getenv("LLM_MODEL", "anthropic/claude-haiku-5-5")
 
 FIND_CELLS_DESCRIPTION = """
 Search the cells of all stations. A cell must meet ALL the conditions.

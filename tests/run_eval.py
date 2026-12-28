@@ -11,7 +11,8 @@ import json
 import time
 from pathlib import Path
 
-from app.llm import ask
+from app.costs import spent_today
+from app.llm import MODEL, ask
 
 CASES_FILE = Path(__file__).parent / "eval_cases.json"
 
@@ -55,15 +56,19 @@ def is_correct(case: dict, answer: str, results: list[dict]) -> bool:
 
 
 def main() -> None:
-    """Ask every question, print the answers and the score."""
+    """Ask every question, print the answers, the score, the time and the cost."""
     with open(CASES_FILE, encoding="utf-8") as file:
         cases = json.load(file)
 
     correct = 0
+    total_seconds = 0.0
+    spent_before = spent_today()
+
     for case in cases:
         start = time.perf_counter()
         result = ask(case["question"])
         seconds = time.perf_counter() - start
+        total_seconds += seconds
 
         if is_correct(case, result.answer, result.results):
             correct += 1
@@ -75,7 +80,11 @@ def main() -> None:
         print(result.answer)
         print()
 
+    cost = spent_today() - spent_before
+    print(f"Model: {MODEL}")
     print(f"Score: {correct}/{len(cases)}")
+    print(f"Time per question: {total_seconds / len(cases):.1f} s")
+    print(f"Cost per question: ${cost / len(cases):.6f}")
 
 
 if __name__ == "__main__":
