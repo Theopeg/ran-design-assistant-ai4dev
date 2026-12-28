@@ -1,7 +1,6 @@
 """Talks to the LLM through LiteLLM.
 
 - choose_filters(): sends a question, returns the filters the LLM picked.
-- run_search(): runs these filters with find_cells and counts the results.
 - explain(): asks the LLM to put the result into words.
 """
 
@@ -10,7 +9,6 @@ from litellm import completion
 import json
 
 from app.schemas import CellSearch
-from app.stations import find_cells
 
 load_dotenv()
 
@@ -33,6 +31,7 @@ If the question is in greeklish, answer in Greek.
 Write plain text, without Markdown or asterisks.
 """
 
+# What we send to the LLM so it knows the tool: name, description, parameters.
 FIND_CELLS_TOOL = {
     "type": "function",
     "function": {
@@ -50,21 +49,10 @@ def choose_filters(question: str) -> CellSearch:
         messages=[{"role": "user", "content": question}],
         tools=[FIND_CELLS_TOOL],
     )
+    # The LLM does not run the tool. It only sends back the filters it wants.
     tool_call = response.choices[0].message.tool_calls[0]
     return CellSearch.model_validate_json(tool_call.function.arguments)
 
-
-def run_search(search: CellSearch) -> dict:
-    """Run the filters with find_cells and count the results."""
-    conditions = [condition.model_dump() for condition in search.conditions]
-    cells = find_cells(conditions)
-    stations = sorted({cell["station"] for cell in cells})
-    return {
-        "station_count": len(stations),
-        "cell_count": len(cells),
-        "stations": stations,
-        "cells": cells,
-    }
 
 def explain(question: str, result: dict) -> str:
     """Ask the LLM to answer the question, using only the result."""

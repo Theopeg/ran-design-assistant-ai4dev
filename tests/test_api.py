@@ -1,3 +1,8 @@
+"""Tests for the API: /health, and /check with the cases of eval_cases.json.
+
+Run: python -m pytest
+"""
+
 import json
 from pathlib import Path
 
@@ -18,7 +23,7 @@ def test_health():
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
-
+# Runs test_check once for every "check" case in eval_cases.json.
 @pytest.mark.parametrize("case", CHECK_CASES, ids=lambda case: case["id"])
 def test_check(case):
     answer = client.get(f"/check/{case['station']}").json()

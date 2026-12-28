@@ -1,3 +1,8 @@
+"""Tests for the 6 design rules in app/rules.py.
+
+Run: python -m pytest
+"""
+
 from app.rules import (
     check_all_stations, check_azimuth, check_height, check_station, check_tilt,
 )

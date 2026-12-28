@@ -33,7 +33,7 @@ def load_cells() -> list[dict]:
             cells.append({
                 "station": station["station"],
                 "name": station["name"],
-                **cell,
+                **cell,  # copy all the fields of the cell
             })
     return cells
 

@@ -4,6 +4,7 @@
 - CheckResponse: the full answer of the /check endpoint.
 - Condition: one filter of the search.
 - CellSearch: the filters that the LLM picks for find_cells.
+- RuleCheck: which station the LLM wants to check.
 
 Pydantic checks the types and raises an error if a field is wrong.
 """
@@ -40,3 +41,7 @@ class Condition(BaseModel):
 class CellSearch(BaseModel):
     """The filters that the LLM picks for find_cells."""
     conditions: list[Condition]
+
+class RuleCheck(BaseModel):
+    """What the LLM asks to check. No station means all stations."""
+    station: str | None = None
