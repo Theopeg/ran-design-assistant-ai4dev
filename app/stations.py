@@ -52,6 +52,10 @@ def cell_matches(cell: dict, condition: dict) -> bool:
         return actual > wanted
     if op == "<":
         return actual < wanted
+    if op == ">=":
+        return actual >= wanted
+    if op == "<=":
+        return actual <= wanted
     raise ValueError(f"Unknown op: {op}")
 
 

@@ -40,3 +40,13 @@ def test_empty_tilt_does_not_crash():
 def test_unknown_op_gives_error():
     with pytest.raises(ValueError):
         find_cells([{"field": "tilt", "op": "?", "value": 5}])
+
+def test_at_least_includes_the_limit():
+    cells = find_cells([{"field": "height", "op": ">=", "value": 25}])
+    stations = {cell["station"] for cell in cells}
+    assert len(stations) == 8
+
+
+def test_at_most_includes_the_limit():
+    cells = find_cells([{"field": "tilt", "op": "<=", "value": 0}])
+    assert [cell["station"] for cell in cells] == ["ST-03"]

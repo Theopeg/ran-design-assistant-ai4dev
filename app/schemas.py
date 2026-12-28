@@ -35,7 +35,7 @@ class CheckResponse(BaseModel):
 class Condition(BaseModel):
     """One filter of the search, e.g. height > 25."""
     field: Literal["station", "cell", "band", "azimuth", "tilt", "height", "antenna"]
-    op: Literal["=", ">", "<"]
+    op: Literal["=", ">", "<", ">=", "<="]
     value: float | str | None
 
 
